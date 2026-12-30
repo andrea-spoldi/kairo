@@ -1,7 +1,7 @@
 use std::collections::HashSet;
 
 use gpui::{prelude::FluentBuilder, *};
-use gpui_component::dock::{Panel, PanelControl, PanelEvent};
+use gpui_component::dock::{BasePanel, Panel, PanelEvent};
 use gpui_component::h_flex;
 use gpui_component::input::{Input, InputEvent, InputState};
 use gpui_component::label::Label;
@@ -196,21 +196,23 @@ impl Focusable for ResourceTreePanel {
     }
 }
 
-impl Panel for ResourceTreePanel {
+impl BasePanel for ResourceTreePanel {
     fn panel_name(&self) -> &'static str {
         "ResourceTreePanel"
-    }
-
-    fn title(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
-        "Resources"
     }
 
     fn closable(&self, _: &App) -> bool {
         false
     }
 
-    fn zoomable(&self, _: &App) -> Option<PanelControl> {
-        None
+    fn zoomable(&self, _: &App) -> bool {
+        false
+    }
+}
+
+impl Panel for ResourceTreePanel {
+    fn title(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
+        "Resources"
     }
 
     fn dropdown_menu(

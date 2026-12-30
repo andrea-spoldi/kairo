@@ -9,10 +9,12 @@ mod scope;
 mod stories;
 mod theme;
 
+use std::sync::Arc;
+
 use app::Workspace;
 use gpui::*;
 use gpui_component::{Root, TitleBar};
-use gpui_component_assets::Assets;
+use gpui_kit_assets::Assets;
 
 use actions::{
     CloseCommandPalette, ConfirmSelection, FocusSearch, NavigateDown, NavigateUp,
@@ -46,6 +48,14 @@ fn fix_exec_path() {
         "PATH",
         format!("/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/local/sbin:{cur}"),
     );
+}
+
+/// The icon GPUI hands to X11 window managers; other platforms ignore it.
+/// Kept at 256px because it is sent uncompressed in a single X11 request.
+fn window_icon() -> Option<Arc<image::RgbaImage>> {
+    let png = include_bytes!("../../../assets/icons/kairo-256.png");
+    let icon = image::load_from_memory(png).ok()?;
+    Some(Arc::new(icon.into_rgba8()))
 }
 
 fn main() {
@@ -124,6 +134,7 @@ fn main() {
                         // Lets the compositor (X11 WM_CLASS / Wayland app_id) look up
                         // the icon from the system icon theme or the installed .desktop file.
                         app_id: Some("kairo".to_string()),
+                        icon: window_icon(),
                         ..Default::default()
                     },
                     |window, cx| {
@@ -132,6 +143,7 @@ fn main() {
                         cx.new(|cx| Root::new(view, window, cx))
                     },
                 )
+                .await
                 .expect("failed to open window");
             })
             .detach();

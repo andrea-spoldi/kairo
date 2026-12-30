@@ -19,9 +19,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up vendor dependencies
-        run: bash scripts/setup-vendor.sh
-
       - name: Install system dependencies
         run: |
           sudo apt-get update -q

@@ -29,10 +29,11 @@ copyright = "Copyright © 2026 Andrea Spoldi"
 minimum_system_version = "12.0"
 
 [dependencies]
-gpui = { git = "https://github.com/zed-industries/zed" }
-gpui_platform = { git = "https://github.com/zed-industries/zed", features = ["font-kit", "x11", "wayland", "runtime_shaders"] }
-gpui-component = { git = "https://github.com/longbridge/gpui-component" }
-gpui-component-assets = { git = "https://github.com/longbridge/gpui-component" }
+gpui = "=0.3.0"
+gpui_platform = { version = "=0.3.0", features = ["font-kit", "x11", "wayland", "runtime_shaders"] }
+gpui-component = "1.2.0"
+gpui-kit-assets = "1.2.0"
+image = { version = "0.25", default-features = false, features = ["png"] }
 kairo-config = { path = "../kairo-config" }
 kairo-core = { path = "../kairo-core" }
 tokio = { version = "1", features = ["full"] }

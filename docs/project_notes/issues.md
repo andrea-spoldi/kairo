@@ -28,3 +28,8 @@ Brief log of completed work. Not a replacement for git history — just a quick 
 - **Status**: Completed
 - **Description**: Streaming chat panel (right dock) backed by configurable LLM provider; `⬡ Analyze` badge on every warning event card and pod event row; curated SRE system/user prompts; rich JSON analysis renderer (hypothesis cards with confidence badges + next-steps list); MCP server config UI
 - **Notes**: `ChatEntry.api_content` decouples display from API payload; `AnalyzeEventRequest` shared event type bridges event_feed/pod_detail → app.rs without coupling
+
+### 2026-12-30 - Upgrade to GPUI 0.3 + gpui-component 1.2
+- **Status**: Completed
+- **Description**: Moved both from git/vendored sources to crates.io; ported 12 panels to `BasePanel` + `Panel` and the dock layout to `DockLayout`; Rust pin raised to 1.101
+- **Notes**: `DockArea` draws no tabs or titles without `DockSkin`, and panels must be wrapped in `PanelHandle`

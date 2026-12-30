@@ -71,23 +71,14 @@ Built with GPUI + kube-rs. Targets macOS and Linux.
 
 ## GPUI Dependency Strategy
 
-GPUI lives inside the Zed monorepo (`zed-industries/zed/crates/gpui`) and is
-**not published as a standalone crate** on crates.io. The `gpui` name on crates.io
-is a stale snapshot (0.2.2). A community fork `gpui-ce` exists on crates.io (0.3)
-but is 381+ commits behind upstream and **incompatible with gpui-component**.
+Both libraries come from **crates.io**: `gpui` / `gpui_platform` (published from
+`zed-industries/gpui`, which was split out of the Zed monorepo in December 2026)
+and `gpui-component` (from `longbridge/gpui-kit`).
 
-We use **git dependencies pointing to the Zed monorepo** for GPUI, and git deps
-for gpui-component from Longbridge. This is the setup Longbridge themselves
-recommend and the only path that gives us the 60+ component library.
-
-**Critical**: both `gpui` and `gpui-component` must be pinned to compatible git
-revisions. If builds break after a GPUI update, pin `gpui-component` first (it
-tracks upstream GPUI via dependabot), then match the GPUI rev it expects.
-
-Fallback plan: if the git dep situation becomes unmanageable, we can drop
-`gpui-component` and switch to `gpui-ce` from crates.io, building UI components
-from raw GPUI primitives. The `kairo-core` crate is unaffected by this
-choice since it has zero UI dependencies.
+**Critical**: each `gpui-component` release requires one exact `gpui` version
+(`=0.3.0` for 1.2.0). Upgrade `gpui-component` first, then set `gpui` and
+`gpui_platform` to the version it asks for. See ADR-002 and its update in
+`docs/project_notes/decisions.md`.
 
 ## Architecture
 
@@ -135,16 +126,11 @@ Approved dependency list. Do NOT add others without asking.
 
 ```toml
 [dependencies]
-gpui = { git = "https://github.com/zed-industries/zed" }
-gpui-component = { git = "https://github.com/longbridge/gpui-component" }
-gpui-component-assets = { git = "https://github.com/longbridge/gpui-component" }
-```
-
-If builds break, pin both to a specific rev:
-
-```toml
-gpui = { git = "https://github.com/zed-industries/zed", rev = "<PINNED_REV>" }
-gpui-component = { git = "https://github.com/longbridge/gpui-component", rev = "<PINNED_REV>" }
+gpui = "=0.3.0"
+gpui_platform = "=0.3.0"
+gpui-component = "1.2.0"
+gpui-kit-assets = "1.2.0"
+image = "0.25"               # png only; decodes the X11 window icon
 ```
 
 **Core crate (`kairo-core`):**
@@ -195,8 +181,7 @@ cargo run -p kairo-ui             # launch the app
 
 ## Key References
 
-- GPUI README: https://github.com/zed-industries/zed/tree/main/crates/gpui
-- GPUI examples: https://github.com/zed-industries/zed/tree/main/crates/gpui/examples
+- GPUI README: https://github.com/zed-industries/gpui
 - gpui-component docs: https://longbridge.github.io/gpui-component/
 - gpui-component LLM docs: https://longbridge.github.io/gpui-component/llms.txt
 - gpui-component stories (examples): https://github.com/longbridge/gpui-component/tree/main/crates/story
@@ -207,10 +192,9 @@ cargo run -p kairo-ui             # launch the app
 
 - **GPUI compile errors on Linux**: needs `libxkbcommon-dev`, `libwayland-dev`, Vulkan SDK, and `cmake`
 - **GPUI compile errors on macOS**: needs Xcode with macOS components + command line tools
-- **gpui + gpui-component version mismatch**: check gpui-component’s Cargo.toml for the gpui
-  git rev it expects, then align your workspace’s gpui dep to match
+- **gpui + gpui-component version mismatch**: check which gpui version the gpui-component release
+  requires, then set gpui and gpui_platform to it
 - **kube-rs can’t connect**: verify `kubectl cluster-info` works; kube-rs reads the same kubeconfig
-- **Slow first build**: the Zed monorepo git dep pulls a lot; subsequent builds use cargo cache
 
 ## Project Memory System
 

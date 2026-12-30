@@ -4,7 +4,7 @@ use std::time::Duration;
 use gpui::prelude::FluentBuilder;
 use gpui::*;
 use gpui_component::button::Button;
-use gpui_component::dock::{Panel, PanelEvent};
+use gpui_component::dock::{BasePanel, Panel, PanelEvent};
 use gpui_component::h_flex;
 use gpui_component::label::Label;
 
@@ -236,17 +236,19 @@ impl Focusable for LogViewerPanel {
     }
 }
 
-impl Panel for LogViewerPanel {
+impl BasePanel for LogViewerPanel {
     fn panel_name(&self) -> &'static str {
         "LogViewerPanel"
     }
 
+    fn zoomable(&self, _: &App) -> bool {
+        false
+    }
+}
+
+impl Panel for LogViewerPanel {
     fn title(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
         "Logs"
-    }
-
-    fn zoomable(&self, _: &App) -> Option<gpui_component::dock::PanelControl> {
-        None
     }
 }
 

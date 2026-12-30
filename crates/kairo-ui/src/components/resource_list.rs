@@ -1,5 +1,5 @@
 use gpui::*;
-use gpui_component::dock::{Panel, PanelEvent};
+use gpui_component::dock::{BasePanel, Panel, PanelEvent};
 use gpui_component::h_flex;
 use gpui_component::label::Label;
 use gpui_component::scroll::ScrollableElement;
@@ -90,11 +90,14 @@ impl Focusable for DeploymentListPanel {
     fn focus_handle(&self, _: &App) -> FocusHandle { self.focus_handle.clone() }
 }
 
-impl Panel for DeploymentListPanel {
+impl BasePanel for DeploymentListPanel {
     fn panel_name(&self) -> &'static str { "DeploymentListPanel" }
-    fn title(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement { "Deployments" }
     fn closable(&self, _: &App) -> bool { false }
-    fn zoomable(&self, _: &App) -> Option<gpui_component::dock::PanelControl> { None }
+    fn zoomable(&self, _: &App) -> bool { false }
+}
+
+impl Panel for DeploymentListPanel {
+    fn title(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement { "Deployments" }
 }
 
 impl Render for DeploymentListPanel {
@@ -176,11 +179,14 @@ impl Focusable for ServiceListPanel {
     fn focus_handle(&self, _: &App) -> FocusHandle { self.focus_handle.clone() }
 }
 
-impl Panel for ServiceListPanel {
+impl BasePanel for ServiceListPanel {
     fn panel_name(&self) -> &'static str { "ServiceListPanel" }
-    fn title(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement { "Services" }
     fn closable(&self, _: &App) -> bool { false }
-    fn zoomable(&self, _: &App) -> Option<gpui_component::dock::PanelControl> { None }
+    fn zoomable(&self, _: &App) -> bool { false }
+}
+
+impl Panel for ServiceListPanel {
+    fn title(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement { "Services" }
 }
 
 impl Render for ServiceListPanel {
@@ -272,11 +278,14 @@ impl Focusable for ConfigMapListPanel {
     fn focus_handle(&self, _: &App) -> FocusHandle { self.focus_handle.clone() }
 }
 
-impl Panel for ConfigMapListPanel {
+impl BasePanel for ConfigMapListPanel {
     fn panel_name(&self) -> &'static str { "ConfigMapListPanel" }
-    fn title(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement { "ConfigMaps" }
     fn closable(&self, _: &App) -> bool { false }
-    fn zoomable(&self, _: &App) -> Option<gpui_component::dock::PanelControl> { None }
+    fn zoomable(&self, _: &App) -> bool { false }
+}
+
+impl Panel for ConfigMapListPanel {
+    fn title(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement { "ConfigMaps" }
 }
 
 impl Render for ConfigMapListPanel {
@@ -352,11 +361,14 @@ impl Focusable for NodeListPanel {
     fn focus_handle(&self, _: &App) -> FocusHandle { self.focus_handle.clone() }
 }
 
-impl Panel for NodeListPanel {
+impl BasePanel for NodeListPanel {
     fn panel_name(&self) -> &'static str { "NodeListPanel" }
-    fn title(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement { "Nodes" }
     fn closable(&self, _: &App) -> bool { false }
-    fn zoomable(&self, _: &App) -> Option<gpui_component::dock::PanelControl> { None }
+    fn zoomable(&self, _: &App) -> bool { false }
+}
+
+impl Panel for NodeListPanel {
+    fn title(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement { "Nodes" }
 }
 
 impl Render for NodeListPanel {

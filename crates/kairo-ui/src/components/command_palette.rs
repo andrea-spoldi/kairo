@@ -214,7 +214,7 @@ impl Render for CommandPalette {
                 MouseButton::Left,
                 cx.listener(|this, _, _, cx| this.hide(cx)),
             )
-            .on_scroll_wheel(|_, _, cx| cx.stop_propagation())
+            .on_scroll(|_, _, cx| cx.stop_propagation())
             // Center the modal box horizontally.
             .flex()
             .justify_center()

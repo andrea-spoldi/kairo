@@ -2,7 +2,7 @@ use std::time::Duration;
 
 use gpui::*;
 use gpui_component::button::Button;
-use gpui_component::dock::{Panel, PanelEvent};
+use gpui_component::dock::{BasePanel, Panel, PanelEvent};
 use gpui_component::h_flex;
 use gpui_component::label::Label;
 use gpui_component::scroll::ScrollableElement;
@@ -79,11 +79,14 @@ impl Focusable for YamlViewerPanel {
     fn focus_handle(&self, _: &App) -> FocusHandle { self.focus_handle.clone() }
 }
 
-impl Panel for YamlViewerPanel {
+impl BasePanel for YamlViewerPanel {
     fn panel_name(&self) -> &'static str { "YamlViewerPanel" }
-    fn title(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement { "YAML" }
-    fn zoomable(&self, _: &App) -> Option<gpui_component::dock::PanelControl> { None }
     fn closable(&self, _: &App) -> bool { false }
+    fn zoomable(&self, _: &App) -> bool { false }
+}
+
+impl Panel for YamlViewerPanel {
+    fn title(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement { "YAML" }
 }
 
 impl Render for YamlViewerPanel {
