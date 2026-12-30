@@ -25,12 +25,12 @@ Project constants and configuration reference. **Never store secrets here** — 
 - `serde` (for `Serialize` on model types)
 
 **UI (`kairo-ui`):**
-- `gpui` — git dep: `https://github.com/zed-industries/zed`
-- `gpui-component` — git dep: `https://github.com/longbridge/gpui-component`
+- `gpui` + `gpui_platform` = `=0.3.0`
+- `gpui-component` = `1.2.0`, `gpui-kit-assets` = `1.2.0`
 - `reqwest` = `0.12` (features: `json, stream, rustls-tls`) — LLM HTTP client
 - `futures-util` = `0.3` — async stream combinators
 - `serde` + `serde_json` — JSON serialization for AI prompts
-- Pin gpui + gpui-component to the same compatible rev when builds break
+- Each gpui-component release requires one exact gpui version; upgrade them together
 
 ### Key Commands
 
@@ -44,8 +44,7 @@ cargo run -p kairo-ui                 # launch the app
 
 ### Important URLs
 
-- GPUI README: https://github.com/zed-industries/zed/tree/main/crates/gpui
-- GPUI examples: https://github.com/zed-industries/zed/tree/main/crates/gpui/examples
+- GPUI README: https://github.com/zed-industries/gpui
 - gpui-component docs: https://longbridge.github.io/gpui-component/
 - gpui-component LLM docs: https://longbridge.github.io/gpui-component/llms.txt
 - gpui-component stories: https://github.com/longbridge/gpui-component/tree/main/crates/story

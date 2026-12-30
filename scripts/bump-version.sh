@@ -20,10 +20,11 @@ awk -v ver="$VERSION" '
     { print }
 ' Cargo.toml > Cargo.toml.tmp && mv Cargo.toml.tmp Cargo.toml
 
-# Update version = "..." for each workspace crate in Cargo.lock.
+# Update version = "..." in Cargo.lock for the crates that inherit the workspace
+# version. kairo-core is absent because it sets its own version.
 # Each crate has a [[package]] block; we match by name then patch the
 # next version line within that block.
-for pkg in kairo-config kairo-core kairo-ui; do
+for pkg in kairo-config kairo-ui; do
     awk -v pkg="$pkg" -v ver="$VERSION" '
         /^\[\[package\]\]/ { in_pkg=0 }
         /^name = /         { in_pkg = ($0 == "name = \"" pkg "\"") }

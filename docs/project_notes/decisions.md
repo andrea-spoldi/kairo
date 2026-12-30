@@ -44,6 +44,11 @@ Lightweight ADR log. Full context lives here; implementation details live in the
 - ❌ Large initial fetch (entire Zed monorepo)
 - ❌ Must manually align revisions when either dep updates
 
+**Update (2026-12-30): superseded, now on crates.io**
+- GPUI moved out of the Zed monorepo to `zed-industries/gpui` and is published again (0.3.0); the old git dep no longer resolves
+- `gpui-component` 1.2.0 on crates.io requires exactly `gpui =0.3.0`; its assets crate is now `gpui-kit-assets`
+- The vendored, patched `gpui-component` is gone: upstream omits the Zoom item for panels that are not zoomable
+
 ---
 
 ### ADR-003: kube-rs with event-driven watchers (no polling) (2026-03-27)

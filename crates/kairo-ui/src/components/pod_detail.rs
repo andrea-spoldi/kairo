@@ -1,5 +1,5 @@
 use gpui::{prelude::FluentBuilder as _, *};
-use gpui_component::dock::{Panel, PanelEvent};
+use gpui_component::dock::{BasePanel, Panel, PanelEvent};
 use gpui_component::h_flex;
 use gpui_component::label::Label;
 use gpui_component::scroll::ScrollableElement;
@@ -115,11 +115,14 @@ impl Focusable for DetailPanel {
     fn focus_handle(&self, _: &App) -> FocusHandle { self.focus_handle.clone() }
 }
 
-impl Panel for DetailPanel {
+impl BasePanel for DetailPanel {
     fn panel_name(&self) -> &'static str { "DetailPanel" }
-    fn title(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement { "Details" }
-    fn zoomable(&self, _: &App) -> Option<gpui_component::dock::PanelControl> { None }
     fn closable(&self, _: &App) -> bool { false }
+    fn zoomable(&self, _: &App) -> bool { false }
+}
+
+impl Panel for DetailPanel {
+    fn title(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement { "Details" }
 }
 
 impl Render for DetailPanel {

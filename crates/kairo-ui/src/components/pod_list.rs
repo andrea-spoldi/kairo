@@ -2,7 +2,7 @@ use std::collections::BTreeMap;
 
 use gpui::*;
 use gpui_component::button::Button;
-use gpui_component::dock::{Panel, PanelEvent};
+use gpui_component::dock::{BasePanel, Panel, PanelEvent};
 use gpui_component::h_flex;
 use gpui_component::input::{Input, InputEvent, InputState};
 use gpui_component::label::Label;
@@ -534,21 +534,23 @@ impl Focusable for PodListPanel {
     }
 }
 
-impl Panel for PodListPanel {
+impl BasePanel for PodListPanel {
     fn panel_name(&self) -> &'static str {
         "PodListPanel"
-    }
-
-    fn title(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
-        "Pods"
     }
 
     fn closable(&self, _: &App) -> bool {
         false
     }
 
-    fn zoomable(&self, _: &App) -> Option<gpui_component::dock::PanelControl> {
-        None
+    fn zoomable(&self, _: &App) -> bool {
+        false
+    }
+}
+
+impl Panel for PodListPanel {
+    fn title(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
+        "Pods"
     }
 }
 

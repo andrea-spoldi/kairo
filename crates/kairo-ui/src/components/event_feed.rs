@@ -2,7 +2,7 @@ use std::collections::VecDeque;
 
 use gpui::prelude::FluentBuilder;
 use gpui::*;
-use gpui_component::dock::{Panel, PanelEvent};
+use gpui_component::dock::{BasePanel, Panel, PanelEvent};
 use gpui_component::h_flex;
 use gpui_component::label::Label;
 use gpui_component::scroll::ScrollableElement;
@@ -103,16 +103,16 @@ impl Focusable for EventFeedPanel {
     }
 }
 
-impl Panel for EventFeedPanel {
+impl BasePanel for EventFeedPanel {
     fn panel_name(&self) -> &'static str { "EventFeedPanel" }
+    fn closable(&self, _: &App) -> bool { false }
+    fn zoomable(&self, _: &App) -> bool { false }
+}
 
+impl Panel for EventFeedPanel {
     fn title(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
         "Events"
     }
-
-    fn zoomable(&self, _: &App) -> Option<gpui_component::dock::PanelControl> { None }
-
-    fn closable(&self, _: &App) -> bool { false }
 }
 
 impl Render for EventFeedPanel {

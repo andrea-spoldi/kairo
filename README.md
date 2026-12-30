@@ -101,7 +101,7 @@ GPU-rendered, always up to date, with no browser and no cloud dependency.
 - MCP server URL + enable/disable toggle
 
 ### Native & fast
-- Built with [GPUI](https://github.com/zed-industries/zed/tree/main/crates/gpui) — Zed's GPU-accelerated UI framework, no Electron
+- Built with [GPUI](https://github.com/zed-industries/gpui) — Zed's GPU-accelerated UI framework, no Electron
 - Dark glass theme, WCAG AA contrast throughout
 - Targets macOS (Apple Silicon + Intel) and Linux (x86_64)
 
@@ -186,7 +186,7 @@ sudo apt-get install -y \
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
 
-Kairo requires a recent stable Rust (1.80+). `rustup update stable` if you are on an older version.
+The Rust version is pinned in `rust-toolchain.toml`; `rustup` installs it on the first build.
 
 ### Build
 
@@ -194,23 +194,9 @@ Kairo requires a recent stable Rust (1.80+). `rustup update stable` if you are o
 git clone https://github.com/andrea-spoldi/kubescope_
 cd kubescope_
 
-# Required: recreate the vendored gpui-component (gitignored, see note below)
-bash scripts/setup-vendor.sh
-
 cargo build --release -p kairo-ui
 ./target/release/kairo
 ```
-
-> **Vendor note:** Kairo applies a source-level patch to `gpui-component` to
-> suppress a cosmetic UI issue (greyed "Zoom In" in every panel menu).
-> Because the patched source is too large to commit, `vendor/` is gitignored
-> and must be recreated with `setup-vendor.sh` after every fresh clone.
-> The script clones `gpui-component` at the exact pinned rev, adjusts its
-> Cargo.toml, and applies the patch automatically.
-
-> **First build note:** GPUI is pulled from the Zed monorepo via git.
-> The initial fetch can take a few minutes; subsequent builds use Cargo's
-> local cache.
 
 ### Useful commands
 

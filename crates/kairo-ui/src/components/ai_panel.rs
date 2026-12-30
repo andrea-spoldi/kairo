@@ -1,6 +1,6 @@
 use gpui::{prelude::FluentBuilder as _, *};
 use gpui_component::{
-    dock::{Panel, PanelEvent},
+    dock::{BasePanel, Panel, PanelEvent},
     h_flex,
     input::{Input, InputEvent, InputState},
     label::Label,
@@ -268,17 +268,19 @@ impl Focusable for AiPanel {
     }
 }
 
-impl Panel for AiPanel {
+impl BasePanel for AiPanel {
     fn panel_name(&self) -> &'static str {
         "AiPanel"
     }
 
+    fn zoomable(&self, _: &App) -> bool {
+        false
+    }
+}
+
+impl Panel for AiPanel {
     fn title(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
         "AI Agent"
-    }
-
-    fn zoomable(&self, _: &App) -> Option<gpui_component::dock::PanelControl> {
-        None
     }
 }
 

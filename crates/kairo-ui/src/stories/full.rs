@@ -46,6 +46,7 @@ pub fn open(cx: &mut gpui::App) {
                 cx.new(|cx| Root::new(view, window, cx))
             },
         )
+        .await
         .ok();
     })
     .detach();

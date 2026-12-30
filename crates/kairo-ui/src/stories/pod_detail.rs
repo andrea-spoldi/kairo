@@ -35,6 +35,7 @@ pub fn open(cx: &mut App) {
             let view: AnyView = cx.new(PodDetailStory::new).into();
             cx.new(|cx| Root::new(view, window, cx))
         })
+        .await
         .ok();
     })
     .detach();

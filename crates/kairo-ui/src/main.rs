@@ -12,7 +12,7 @@ mod theme;
 use app::Workspace;
 use gpui::*;
 use gpui_component::{Root, TitleBar};
-use gpui_component_assets::Assets;
+use gpui_kit_assets::Assets;
 
 use actions::{
     CloseCommandPalette, ConfirmSelection, FocusSearch, NavigateDown, NavigateUp,
@@ -132,6 +132,7 @@ fn main() {
                         cx.new(|cx| Root::new(view, window, cx))
                     },
                 )
+                .await
                 .expect("failed to open window");
             })
             .detach();

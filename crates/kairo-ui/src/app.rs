@@ -10,7 +10,7 @@ use std::{
 use gpui::{prelude::FluentBuilder, *};
 use gpui_component::{
     TitleBar,
-    dock::{DockArea, DockItem, DockPlacement, PanelView},
+    dock::{DockArea, DockLayout, DockPlacement, DockSkin, Panel, PanelHandle},
     h_flex,
     label::Label,
     select::{Select, SelectEvent, SelectState},
@@ -305,8 +305,9 @@ impl Workspace {
         });
 
         // ── Build dock layout ─────────────────────────────────────────────────
-        let dock_area = cx.new(|cx| DockArea::new(DOCK_ID, Some(DOCK_VERSION), window, cx));
-        let weak_dock = dock_area.downgrade();
+        let dock_area = cx.new(|cx| {
+            DockArea::new(DOCK_ID, Some(DOCK_VERSION), window, cx).with_renderer(DockSkin::new(cx))
+        });
 
         let resource_tree_panel = cx.new(|cx| ResourceTreePanel::new(window, cx));
         let health_panel = cx.new(|cx| ClusterHealthPanel::new(cx));
@@ -326,28 +327,23 @@ impl Workspace {
         // Center: Warning event feed (the focal point).
         // Right:  Inspector — Details / YAML / Logs for the selection.
         // Bottom: AI agent panel, always visible.
-        let left_panel = DockItem::tab(resource_tree_panel.clone(), &weak_dock, window, cx);
-
-        let center = DockItem::tab(event_feed.clone(), &weak_dock, window, cx);
-
-        let right = DockItem::tabs(
-            vec![
-                Arc::new(detail_panel.clone()) as Arc<dyn PanelView>,
-                Arc::new(yaml_panel.clone())   as Arc<dyn PanelView>,
-                Arc::new(log_panel.clone())    as Arc<dyn PanelView>,
-            ],
-            &weak_dock,
-            window,
-            cx,
-        );
-
-        let bottom = DockItem::tab(ai_panel.clone(), &weak_dock, window, cx);
+        let left = add_tab(DockLayout::tabs(), &resource_tree_panel, cx);
+        let center = add_tab(DockLayout::tabs(), &event_feed, cx);
+        let right = add_tab(DockLayout::tabs(), &detail_panel, cx);
+        let right = add_tab(right, &yaml_panel, cx);
+        let right = add_tab(right, &log_panel, cx);
+        let bottom = add_tab(DockLayout::tabs(), &ai_panel, cx);
 
         dock_area.update(cx, |dock, cx| {
-            dock.set_left_dock(left_panel, Some(px(240.)), true, window, cx);
             dock.set_center(center, window, cx);
-            dock.set_right_dock(right, Some(px(400.)), true, window, cx);
-            dock.set_bottom_dock(bottom, Some(px(220.)), true, window, cx);
+            for (placement, layout, size) in [
+                (DockPlacement::Left, left, px(240.)),
+                (DockPlacement::Right, right, px(400.)),
+                (DockPlacement::Bottom, bottom, px(220.)),
+            ] {
+                dock.set_dock(placement, layout, window, cx);
+                dock.set_dock_size(placement, size, window, cx);
+            }
         });
 
         let events: EventQueue = Arc::new(Mutex::new(VecDeque::new()));
@@ -1193,7 +1189,7 @@ impl Workspace {
     }
 
     fn ensure_right_dock_open(&self, window: &mut Window, cx: &mut Context<Self>) {
-        if !self.dock_area.read(cx).is_dock_open(DockPlacement::Right, cx) {
+        if !self.dock_area.read(cx).is_dock_open(DockPlacement::Right) {
             self.dock_area.update(cx, |dock, cx| {
                 dock.toggle_dock(DockPlacement::Right, window, cx);
             });
@@ -1584,7 +1580,7 @@ impl Workspace {
                 p.push_system_context(context_block, cx);
             }
         });
-        if !self.dock_area.read(cx).is_dock_open(DockPlacement::Bottom, cx) {
+        if !self.dock_area.read(cx).is_dock_open(DockPlacement::Bottom) {
             self.dock_area.update(cx, |dock, cx| {
                 dock.toggle_dock(DockPlacement::Bottom, window, cx);
             });
@@ -1655,6 +1651,12 @@ impl Workspace {
     }
 }
 
+/// Append `panel` to a tab group. `PanelHandle` is what lets `DockSkin` find the
+/// panel's title and menu; a bare entity would be drawn without them.
+fn add_tab<P: Panel>(tabs: DockLayout, panel: &Entity<P>, cx: &App) -> DockLayout {
+    tabs.panel_view(Arc::new(PanelHandle::new(panel.clone())), cx)
+}
+
 impl Render for Workspace {
     fn render(&mut self, _window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         // Compute pod stats for the status bar.
@@ -1697,9 +1699,6 @@ impl Render for Workspace {
             .child(self.render_top_bar(cx))
             .child(div().flex_1().min_h_0().child(self.dock_area.clone()))
             .child(render_status_bar(&ctx_name, &ns_name, running, pending, failed, total, self.status_alert.as_ref()))
-            .children(gpui_component::Root::render_sheet_layer(_window, cx))
-            .children(gpui_component::Root::render_dialog_layer(_window, cx))
-            .children(gpui_component::Root::render_notification_layer(_window, cx))
             // Command palette overlay — rendered last so it sits on top.
             .when(self.palette.read(cx).is_visible(), |d: Div| {
                 d.child(self.palette.clone())
