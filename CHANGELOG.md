@@ -1,3 +1,10 @@
+## [0.14.0](https://github.com/andrea-spoldi/kairo/compare/v0.13.3...v0.14.0) (2026-12-30)
+
+### Features
+
+* embed the Kairo window icon on X11 ([d4fd2db](https://github.com/andrea-spoldi/kairo/commit/d4fd2db2e560d8e95a3c5e5c01144d295ffa36ac))
+* upgrade to GPUI 0.3 and gpui-component 1.2 ([087a100](https://github.com/andrea-spoldi/kairo/commit/087a100c0f4ff3b0621924577c4f3c1d769e0cbe))
+
 ## [0.13.3](https://github.com/andrea-spoldi/kairo/compare/v0.13.2...v0.13.3) (2026-05-13)
 
 ### Bug Fixes
