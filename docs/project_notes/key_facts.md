@@ -27,6 +27,7 @@ Project constants and configuration reference. **Never store secrets here** — 
 **UI (`kairo-ui`):**
 - `gpui` + `gpui_platform` = `=0.3.0`
 - `gpui-component` = `1.2.0`, `gpui-kit-assets` = `1.2.0`
+- `image` = `0.25` (png only) — decodes the embedded X11 window icon
 - `reqwest` = `0.12` (features: `json, stream, rustls-tls`) — LLM HTTP client
 - `futures-util` = `0.3` — async stream combinators
 - `serde` + `serde_json` — JSON serialization for AI prompts

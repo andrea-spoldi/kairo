@@ -24,3 +24,7 @@ Each entry: date, issue, root cause, solution, and optional prevention note.
 - **Issue**: Cargo wants to rewrite `Cargo.lock` on a clean checkout
 - **Root Cause**: `bump-version.sh` wrote the workspace version for `kairo-core`, which sets its own version
 - **Solution**: Only bump the crates that use `version.workspace = true`
+
+### 2026-12-30 - No Kairo icon on the window (Linux)
+- **Root Cause**: `app_id` alone only works once the `.desktop` file and icon are installed
+- **Solution**: Embed `assets/icons/kairo-256.png` through `WindowOptions::icon` (X11). Wayland still needs the installed files

@@ -3492,6 +3492,7 @@ dependencies = [
  "gpui-component",
  "gpui-kit-assets",
  "gpui_platform",
+ "image",
  "kairo-config",
  "kairo-core",
  "reqwest",

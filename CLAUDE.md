@@ -130,6 +130,7 @@ gpui = "=0.3.0"
 gpui_platform = "=0.3.0"
 gpui-component = "1.2.0"
 gpui-kit-assets = "1.2.0"
+image = "0.25"               # png only; decodes the X11 window icon
 ```
 
 **Core crate (`kairo-core`):**
